@@ -177,3 +177,79 @@ document.addEventListener('DOMContentLoaded', () => {
   renderFooter();
 });
 
+// 개인 홈페이지 배경음악
+document.addEventListener('DOMContentLoaded', () => {
+  if (location.pathname.endsWith('/admin.html')) return;
+  if (document.getElementById('bgm-button')) return;
+
+  const music = new Audio(
+    'assets/kulakovka-indie-rock-270437.mp3'
+  );
+
+  music.loop = true;
+  music.volume = 0.2;
+
+  const button = document.createElement('button');
+  button.id = 'bgm-button';
+  button.type = 'button';
+
+  button.innerHTML = '♫ &nbsp; Music &nbsp; ▶';
+  button.setAttribute('aria-label', '배경음악 재생');
+
+  button.style.cssText = `
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    background: #ffffff;
+    color: #333333;
+    border: 1px solid #dedbd5;
+    border-radius: 50px;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+    transition: all 0.3s ease;
+  `;
+
+  document.body.appendChild(button);
+
+  button.addEventListener('click', async () => {
+    if (music.paused) {
+      try {
+        await music.play();
+      } catch (error) {
+        showToast('음악을 재생할 수 없습니다.');
+      }
+    } else {
+      music.pause();
+    }
+  });
+
+  music.addEventListener('play', () => {
+    button.innerHTML = '♫ &nbsp; Music &nbsp; Ⅱ';
+    button.style.background = '#293747';
+    button.style.color = '#ffffff';
+    button.setAttribute('aria-label', '배경음악 일시정지');
+  });
+
+  music.addEventListener('pause', () => {
+    button.innerHTML = '♫ &nbsp; Music &nbsp; ▶';
+    button.style.background = '#ffffff';
+    button.style.color = '#333333';
+    button.setAttribute('aria-label', '배경음악 재생');
+  });
+
+  button.addEventListener('mouseenter', () => {
+    button.style.transform = 'translateY(-3px)';
+  });
+
+  button.addEventListener('mouseleave', () => {
+    button.style.transform = 'translateY(0)';
+  });
+
+  window.addEventListener('pagehide', () => {
+    music.pause();
+  });
+});
