@@ -6,79 +6,264 @@
   <title>PROJECTS | 김아현 개인 포트폴리오</title>
   <meta name="description" content="김아현 학생의 데이터사이언스 분석 및 개발 프로젝트 목록입니다.">
 
-  <!-- Pretendard Web Font CDN -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.variable.min.css" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.variable.min.css">
 
-  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .smartwork-section {
+      margin: 40px 0 60px;
+    }
+
+    .smartwork-heading {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1e385b;
+      margin-bottom: 10px;
+    }
+
+    .smartwork-description {
+      color: #777;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .smartwork-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .smartwork-card {
+      background: #fff;
+      border: 1px solid #e5e1dc;
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      transition: transform 0.2s;
+    }
+
+    .smartwork-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .smartwork-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 18px;
+    }
+
+    .smartwork-tag {
+      background: #edf1f6;
+      color: #1e385b;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .smartwork-card h3 {
+      font-size: 21px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      color: #292929;
+    }
+
+    .smartwork-card p {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.8;
+    }
+
+    .smartwork-info {
+      border-top: 1px solid #eee;
+      margin-top: 24px;
+      padding-top: 20px;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .smartwork-info strong {
+      display: block;
+      font-size: 13px;
+      margin: 12px 0 4px;
+    }
+
+    .smartwork-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid #eee;
+      padding-top: 18px;
+    }
+
+    .smartwork-btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid #ddd;
+      color: #292929;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .smartwork-btn.primary {
+      background: #1e385b;
+      color: #fff;
+      border-color: #1e385b;
+    }
+
+    .smartwork-btn:hover {
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      .smartwork-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <!-- Site Header & Navigation -->
   <header class="site-header"></header>
 
-  <!-- Main Content -->
   <main class="main-content">
     <div class="container">
-      
-      <!-- Page Header -->
+
       <div class="page-header">
         <span class="page-category">02 / WORK ARCHIVE</span>
         <h1 class="page-title">PROJECTS</h1>
-        <p class="page-subtitle">문제를 정의하고 데이터를 수집·분석하여 도출한 인사이트를 기록합니다.</p>
-      </div>
-
-      <!-- Projects Toolbar (Tags & Search) -->
-      <div class="projects-toolbar">
-        <ul class="tag-filter-list" id="tag-filter-list" aria-label="프로젝트 기술 태그 필터">
-          <!-- js/projects.js에 의해 동적 렌더링 -->
-        </ul>
-
-        <div class="projects-search-box">
-          <svg class="projects-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="search" id="projects-search-input" class="projects-search-input" placeholder="프로젝트 또는 기술 검색..." aria-label="프로젝트 검색">
-        </div>
-      </div>
-
-      <!-- Projects Grid -->
-      <div class="projects-grid" id="projects-grid-container">
-        <!-- js/projects.js에 의해 동적 렌더링 -->
-      </div>
-
-      <!-- Filter Empty Message -->
-      <div id="projects-filter-empty" class="projects-empty-state" style="display: none;">
-        <p class="empty-state-title">일치하는 프로젝트가 없습니다.</p>
-        <p class="empty-state-desc">다른 키워드로 검색하거나 전체 필터를 선택해 보세요.</p>
-      </div>
-
-      <!-- Initial Empty State (기획서 3.3 명세 준수) -->
-      <div id="projects-empty-state" class="projects-empty-state" style="display: none;">
-        <svg class="empty-state-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="12" y1="18" x2="12" y2="12"></line>
-          <line x1="9" y1="15" x2="15" y2="15"></line>
-        </svg>
-        <h2 class="empty-state-title">프로젝트를 정리하고 있습니다.</h2>
-        <p class="empty-state-desc">
-          학업 및 과제 결과물 중 완성도 있는 분석 프로젝트를 엄선하여 본문에 순차적으로 등록할 예정입니다. 
-          잠시만 기다려 주시기 바랍니다.
+        <p class="page-subtitle">
+          문제를 정의하고 데이터를 수집·분석하여 도출한 인사이트를 기록합니다.
         </p>
       </div>
+
+      <section class="smartwork-section">
+
+        <h2 class="smartwork-heading">AI 스마트워크</h2>
+
+        <p class="smartwork-description">
+          교과목에서 진행한 생성형 AI 실습,
+          데이터 분석 및 기말 프로젝트 결과물
+        </p>
+
+        <div class="smartwork-grid">
+
+          <!-- 분석보고서 및 eBook -->
+          <article class="smartwork-card">
+
+            <div class="smartwork-meta">
+              <span class="smartwork-tag">기말과제 01</span>
+              <span>2026.12</span>
+            </div>
+
+            <h3>
+              쿠팡 와우 멤버십 해지 예측 및 고객 유지 전략
+            </h3>
+
+            <p>
+              고객 데이터를 기반으로 멤버십 해지 위험 요인을
+              분석하고, AI 예측 모델을 활용하여 효과적인
+              고객 유지 전략을 제안한 프로젝트입니다.
+            </p>
+
+            <div class="smartwork-info">
+
+              <strong>사용 AI 및 분석 도구:</strong>
+              <p>ChatGPT, Claude, Python</p>
+
+              <strong>제작 과정 &amp; 프롬프트:</strong>
+              <p>
+                분석 계획 → Vibe Coding → 데이터 분석 →
+                분석보고서 작성 → Web eBook 제작
+              </p>
+
+            </div>
+
+            <div class="smartwork-buttons">
+
+              <a class="smartwork-btn primary"
+                 href="p5-ebook/index.html"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                eBook 보기
+              </a>
+
+              <a class="smartwork-btn"
+                 href="P5_report.pdf"
+                 download>
+                분석보고서 다운로드
+              </a>
+
+            </div>
+
+          </article>
+
+          <!-- Motion Effect -->
+          <article class="smartwork-card">
+
+            <div class="smartwork-meta">
+              <span class="smartwork-tag">기말과제 02</span>
+              <span>2026.12</span>
+            </div>
+
+            <h3>
+              쿠팡 와우 멤버십 해지 분석 Motion Effect
+            </h3>
+
+            <p>
+              와우 멤버십의 해지 문제와 주요 분석 결과,
+              AI 예측 모델 및 고객 유지 전략을
+              30초 모션 콘텐츠로 시각화하였습니다.
+            </p>
+
+            <div class="smartwork-info">
+
+              <strong>사용 AI 도구:</strong>
+              <p>ChatGPT, Claude</p>
+
+              <strong>제작 과정 &amp; 프롬프트:</strong>
+              <p>
+                문제 정의 → 분석 결과 시각화 →
+                AI 해지 예측 → 솔루션 제시 →
+                Motion Effect 제작
+              </p>
+
+            </div>
+
+            <div class="smartwork-buttons">
+
+              <a class="smartwork-btn primary"
+                 href="p5-motion/index.html"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Motion Effect 보기
+              </a>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
 
     </div>
   </main>
 
-  <!-- Site Footer -->
   <footer class="site-footer"></footer>
 
-  <!-- Scripts -->
   <script type="module" src="js/navigation.js"></script>
-  <script type="module" src="js/projects.js"></script>
+
 </body>
 </html>
-

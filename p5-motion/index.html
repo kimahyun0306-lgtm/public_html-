@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쿠팡 와우 멤버십 해지 예측 및 고객 유지 전략 · 30초 Motion Effect</title>
+<style>
+:root{--navy:#060c22;--navy2:#0c1640;--panel:rgba(14,26,68,.78);--line:rgba(120,150,255,.24);--red:#ff2f57;--orange:#ff8a1f;--gold:#ffc83d;--blue:#2aa9ff;--green:#43d98a;--tx:#eef3ff;--mu:#93a4cf}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#02040c;color:var(--tx);font-family:'Pretendard','Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+#frame{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#sw{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 0 70px rgba(42,169,255,.16)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+ background:radial-gradient(1200px 700px at 15% 0%,#12236b 0%,transparent 60%),radial-gradient(1000px 700px at 100% 100%,#2a0f3d 0%,transparent 55%),var(--navy)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(120,150,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.07) 1px,transparent 1px);background-size:60px 60px}
+#scan{position:absolute;top:0;bottom:0;width:260px;background:linear-gradient(90deg,transparent,rgba(42,169,255,.10),transparent)}
+/* header */
+#hd{position:absolute;left:60px;right:60px;top:22px;height:78px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:22px}
+.mark{width:68px;height:68px;border-radius:20px;background:linear-gradient(135deg,var(--red),var(--orange));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px;box-shadow:0 0 30px rgba(255,47,87,.45)}
+.ttl b{display:block;font-size:40px;letter-spacing:-1px;font-weight:800}
+.ttl span{font-size:19px;color:var(--mu);letter-spacing:3px}
+.chips{display:flex;gap:14px}
+.chip{padding:12px 24px;border-radius:40px;border:1.5px solid var(--line);color:var(--mu);font-size:23px;font-weight:700;background:rgba(10,20,60,.6)}
+.chip em{font-style:normal;color:var(--blue);margin-right:8px;font-weight:900}
+.chip.on{color:#fff;border-color:var(--gold);background:linear-gradient(135deg,rgba(255,47,87,.5),rgba(255,138,31,.45));box-shadow:0 0 24px rgba(255,138,31,.35)}
+.chip.on em{color:var(--gold)}
+/* scenes */
+#scenes{position:absolute;left:60px;top:118px;width:1800px;height:740px}
+.scene{position:absolute;inset:0;will-change:transform,opacity}
+.pn{position:absolute;background:var(--panel);border:1.5px solid var(--line);border-radius:28px;box-shadow:inset 0 0 50px rgba(42,169,255,.05),0 14px 40px rgba(0,0,0,.35);overflow:hidden}
+.pt{position:absolute;left:34px;top:24px;font-size:28px;font-weight:800;display:flex;align-items:center;gap:12px;letter-spacing:-.5px}
+.pt i{width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+/* phone */
+.phone{position:absolute;left:0;top:10px;width:380px;height:720px;border-radius:58px;background:#0a1130;border:3px solid #3b4d94;padding:14px;box-shadow:0 0 60px rgba(42,169,255,.22),inset 0 0 20px rgba(0,0,0,.6)}
+.pscr{position:relative;width:100%;height:100%;border-radius:44px;background:linear-gradient(180deg,#14205a,#0a1031);overflow:hidden;padding:22px 22px}
+.pnotch{position:absolute;left:50%;top:10px;width:110px;height:26px;border-radius:20px;background:#02050f;transform:translateX(-50%)}
+.psb{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-top:6px;color:#dbe4ff}
+.pah{margin-top:30px;font-size:30px;font-weight:800;display:flex;align-items:center;gap:10px}
+.pah span{color:var(--blue);font-size:38px;line-height:1}
+.pcard{position:relative;margin-top:24px;height:200px;border-radius:26px;padding:22px 24px;background:linear-gradient(135deg,#ff2f57,#ff8a1f 70%,#ffc83d);overflow:hidden;box-shadow:0 14px 30px rgba(255,47,87,.35)}
+.pc1{font-size:46px;font-weight:900;letter-spacing:2px}
+.pc2{margin-top:6px;font-size:26px;font-weight:800}
+.pc3{margin-top:14px;font-size:16px;white-space:nowrap;font-weight:600;opacity:.92}
+.pshine{position:absolute;top:-20px;bottom:-20px;width:90px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg)}
+.prow{margin-top:14px;height:64px;border-radius:18px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:24px;font-weight:700}
+.prow b{color:var(--mu);font-size:26px}
+.prow.dg{border:1.5px solid transparent}
+.tog{position:relative;width:76px;height:40px;border-radius:30px;background:var(--blue);overflow:hidden}
+.togoff{position:absolute;inset:0;background:#5a6690;opacity:0}
+.tog i{position:absolute;top:5px;left:41px;width:30px;height:30px;border-radius:50%;background:#fff}
+.ptoast{position:absolute;left:18px;right:18px;top:0;height:88px;border-radius:22px;background:linear-gradient(135deg,#ff2f57,#c4123a);padding:14px 20px;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0}
+.ptoast b{display:block;font-size:26px}
+.ptoast span{font-size:21px;opacity:.92}
+/* big numbers */
+.big{font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.lab{font-size:25px;color:var(--mu);font-weight:700}
+.legend{position:absolute;left:40px;bottom:22px;font-size:23px;color:var(--mu);font-weight:700;display:flex;gap:34px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:10px;vertical-align:-1px}
+/* charts */
+.cols{position:absolute;left:60px;right:50px;top:112px;height:380px;display:flex;gap:34px}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.val{font-size:34px;font-weight:900;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.bar{width:100%;border-radius:16px 16px 0 0;height:0}
+.cats{position:absolute;left:60px;right:50px;top:500px;display:flex;gap:34px}
+.cats div{flex:1;text-align:center;font-size:25px;font-weight:700;color:#cfdaff}
+.base{position:absolute;left:44px;right:36px;top:492px;height:2px;background:var(--line)}
+.avg{position:absolute;left:44px;right:36px;border-top:2.5px dashed rgba(255,200,61,.8)}
+.avg span{position:absolute;right:0;top:-34px;font-size:21px;color:var(--gold);font-weight:800}
+.badge{position:absolute;right:36px;top:22px;padding:12px 26px;border-radius:40px;font-size:27px;font-weight:900;background:linear-gradient(135deg,var(--red),var(--orange));box-shadow:0 0 28px rgba(255,47,87,.5);opacity:0}
+.cmp{padding:0}
+.cmp .pt{top:16px;font-size:25px}
+.crow{position:absolute;left:34px;right:34px;height:38px;display:flex;align-items:center;gap:16px;font-size:23px;font-weight:700}
+.crow .n{width:270px;color:#cfdaff}
+.crow .tr{flex:1;height:26px;border-radius:14px;background:rgba(255,255,255,.07);overflow:hidden}
+.crow .tr i{display:block;height:100%;width:0;border-radius:14px}
+.crow .v{width:150px;text-align:right;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.crow .x{width:76px;font-size:23px;font-weight:900;color:var(--gold)}
+/* s3 */
+.hb{position:absolute;left:34px;right:34px;display:flex;align-items:center;gap:18px;font-size:26px;font-weight:800}
+.hb .n{width:230px;color:#cfdaff;line-height:1.2}
+.hb .tr{flex:1;height:50px;border-radius:16px;background:rgba(255,255,255,.07);overflow:hidden}
+.hb .tr i{display:block;height:100%;width:0;border-radius:16px}
+.hb .v{width:140px;text-align:right;font-size:36px;font-weight:900;font-variant-numeric:tabular-nums}
+.mchips{position:absolute;left:34px;right:34px;top:520px;display:flex;gap:16px}
+.mc{flex:1;border-radius:20px;background:rgba(255,255,255,.07);border:1.5px solid var(--line);padding:16px 18px;opacity:0}
+.mc small{display:block;font-size:20px;color:var(--mu);font-weight:700}
+.mc b{display:block;font-size:42px;font-weight:900;margin:2px 0;font-variant-numeric:tabular-nums}
+.mc span{font-size:19px;color:var(--mu)}
+.caut{position:absolute;left:34px;right:34px;top:664px;font-size:23px;font-weight:800;color:var(--gold);padding:12px 20px;border-radius:16px;border:1.5px dashed rgba(255,200,61,.6);opacity:0}
+/* s4 */
+.card{position:absolute;top:0;width:420px;height:470px;border-radius:28px;padding:30px 30px;background:var(--panel);border:2px solid var(--line);overflow:hidden;opacity:0}
+.card .ic{width:96px;height:96px;border-radius:26px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.card h4{font-size:35px;font-weight:900;letter-spacing:-1px;line-height:1.2}
+.card .st{margin-top:18px;font-size:22px;color:var(--mu);font-weight:700}
+.card .sn{font-size:70px;font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums;line-height:1.1}
+.card .sd{font-size:21px;color:#cfdaff;font-weight:600;margin-top:2px}
+.card .ac{margin-top:16px;padding-top:14px;border-top:1.5px solid var(--line);font-size:24px;font-weight:800;line-height:1.35}
+.card .no{position:absolute;right:26px;top:22px;font-size:34px;font-weight:900;opacity:.35}
+.flow{position:absolute;left:0;top:500px;width:1800px;height:240px}
+.nd{position:absolute;top:0;height:140px;border-radius:26px;padding:20px 28px;border:2px solid var(--line);background:var(--panel);display:flex;flex-direction:column;justify-content:center;opacity:0}
+.nd b{font-size:34px;font-weight:900;letter-spacing:-1px}
+.nd span{font-size:22px;color:var(--mu);font-weight:700;margin-top:4px}
+.ar{position:absolute;top:44px;height:52px;font-size:50px;font-weight:900;color:var(--gold);opacity:0;text-align:center;width:90px}
+.fnote{position:absolute;left:0;right:0;top:166px;height:70px;border-radius:20px;border:1.5px dashed rgba(255,200,61,.6);padding:0 28px;display:flex;align-items:center;font-size:25px;font-weight:800;color:var(--gold);opacity:0}
+.strike{position:absolute;left:24px;top:68px;height:5px;background:var(--red);width:0;border-radius:3px}
+/* caption */
+#cap{position:absolute;left:60px;top:874px;width:1800px;height:124px;border-radius:26px;background:linear-gradient(90deg,rgba(255,47,87,.18),rgba(14,26,68,.85) 28%);border:1.5px solid var(--line);display:flex;align-items:center;padding:0 36px;gap:30px}
+#capTag{flex:none;width:230px;font-size:24px;font-weight:900;color:var(--gold);line-height:1.35}
+#capTag small{display:block;color:var(--mu);font-size:20px;font-weight:700}
+#capTxt{font-size:35px;font-weight:700;line-height:1.38;letter-spacing:-.5px}
+#done{position:absolute;right:30px;top:-18px;padding:6px 20px;border-radius:30px;background:var(--green);color:#042;font-weight:900;font-size:20px;display:none}
+#pline{position:absolute;left:60px;top:1010px;width:1800px;height:5px;border-radius:3px;background:rgba(255,255,255,.1)}
+#pfill{height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--orange),var(--gold))}
+#foot{position:absolute;left:60px;right:60px;top:1030px;font-size:21px;color:var(--mu);font-weight:600;display:flex;justify-content:space-between}
+/* overlay */
+#ov{position:absolute;inset:0;background:rgba(3,7,22,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;z-index:9;text-align:center}
+#ov h1{font-size:64px;font-weight:900;letter-spacing:-2px}
+#ov p{font-size:28px;color:var(--mu);font-weight:600;line-height:1.6}
+#ovb{margin-top:10px;padding:26px 80px;border-radius:70px;border:0;font:inherit;font-size:40px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--red),var(--orange));cursor:pointer;box-shadow:0 0 50px rgba(255,47,87,.55)}
+/* controls */
+#bar{flex:none;background:#070d24;border-top:1px solid var(--line);padding:10px 16px 12px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sep{width:1px;height:30px;background:var(--line);margin:0 6px}
+button.b{font:inherit;font-size:15px;font-weight:800;color:#fff;background:#16245c;border:1.5px solid var(--line);border-radius:12px;padding:9px 16px;cursor:pointer;white-space:nowrap}
+button.b:hover:not(:disabled){background:#1f3180}
+button.b:disabled{opacity:.4;cursor:default}
+button.b.pri{background:linear-gradient(135deg,var(--red),var(--orange));border-color:transparent}
+button.b.on{border-color:var(--gold);box-shadow:0 0 14px rgba(255,200,61,.4)}
+#tm{margin-left:auto;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tm span{color:var(--gold)}
+#pg{position:relative;margin-top:10px;height:8px;border-radius:5px;background:rgba(255,255,255,.1)}
+#pgf{height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--red),var(--orange),var(--gold))}
+#pg i{position:absolute;top:-3px;width:2px;height:14px;background:rgba(255,255,255,.5)}
+</style>
+</head>
+<body>
+<div id="frame"><div id="sw"><div id="stage">
+ <div id="grid"></div><div id="scan"></div>
+
+ <div id="hd">
+  <div class="logo"><div class="mark">P5</div><div class="ttl"><b>쿠팡 와우 멤버십 해지 예측 및 고객 유지 전략</b><span>WOW MEMBERSHIP CHURN · AI RETENTION</span></div></div>
+  <div class="chips" id="chips"></div>
+ </div>
+
+ <div id="scenes">
+  <!-- SCENE 1 -->
+  <section class="scene" id="s0">
+   <div class="phone" id="phone"><div class="pscr">
+    <div class="pnotch"></div>
+    <div class="psb"><b>9:41</b><span>5G ▂▄▆</span></div>
+    <div class="pah"><span>‹</span>와우 멤버십</div>
+    <div class="pcard"><div class="pc1">WOW</div><div class="pc2">멤버십 이용 중</div><div class="pc3">로켓배송 · 쿠팡이츠 · 쿠팡플레이</div><div class="pshine" id="shine"></div></div>
+    <div class="prow"><span>자동 갱신</span><div class="tog"><div class="togoff" id="togoff"></div><i id="knob"></i></div></div>
+    <div class="prow"><span>혜택 관리</span><b>›</b></div>
+    <div class="prow"><span>결제 수단</span><b>›</b></div>
+    <div class="prow dg" id="rowCancel"><span id="rcTxt">멤버십 해지</span><b>›</b></div>
+    <div class="ptoast" id="toast"><b>해지 접수</b><span id="toastN">누적 0명</span></div>
+   </div></div>
+   <div class="pn" style="left:410px;top:0;width:800px;height:740px">
+    <div class="pt"><i></i>교육용 가상 회원 8,000명 (점 1개 = 회원 1명)</div>
+    <canvas id="dots" width="1440" height="1152" style="position:absolute;left:40px;top:84px;width:720px;height:576px"></canvas>
+    <div class="legend"><span><i style="background:#7aa8ff"></i>유지 7,082명 (88.53%)</span><span><i style="background:var(--red)"></i>해지 918명 (11.47%)</span></div>
+   </div>
+   <div class="pn" style="left:1240px;top:0;width:560px;height:740px">
+    <div class="pt"><i></i>향후 3개월 내 해지 현황</div>
+    <div style="position:absolute;left:40px;top:84px"><div class="lab">전체 회원</div><div class="big" style="font-size:92px"><span id="cMem">0</span><span style="font-size:42px;margin-left:8px">명</span></div></div>
+    <div style="position:absolute;left:40px;top:222px"><div class="lab">해지 회원</div><div class="big" style="font-size:92px;color:var(--red)"><span id="cChu">0</span><span style="font-size:42px;margin-left:8px">명</span></div></div>
+    <svg viewBox="0 0 340 340" width="330" height="330" style="position:absolute;left:115px;top:376px">
+     <circle cx="170" cy="170" r="130" fill="none" stroke="rgba(120,170,255,.25)" stroke-width="30"/>
+     <circle id="ring" cx="170" cy="170" r="130" fill="none" stroke="#ff2f57" stroke-width="30" stroke-linecap="round" stroke-dasharray="0 817" transform="rotate(-90 170 170)"/>
+     <text x="170" y="172" text-anchor="middle" id="ringT" fill="#fff" font-size="62" font-weight="900">0.00%</text>
+     <text x="170" y="214" text-anchor="middle" fill="#93a4cf" font-size="25" font-weight="700">3개월 내 해지율</text>
+    </svg>
+   </div>
+  </section>
+
+  <!-- SCENE 2 -->
+  <section class="scene" id="s1">
+   <div class="pn" style="left:0;top:0;width:880px;height:560px">
+    <div class="pt"><i style="background:var(--red)"></i>최근 3개월 배송 지연 횟수별 해지율</div>
+    <div class="badge" id="bg1">0회 대비 약 3.3배</div>
+    <div class="base"></div><div class="avg" id="avg1"><span>전체 11.47%</span></div>
+    <div class="cols" id="cols1"></div><div class="cats" id="cats1"></div>
+   </div>
+   <div class="pn" style="left:920px;top:0;width:880px;height:560px">
+    <div class="pt"><i style="background:var(--blue)"></i>마지막 주문 경과일별 해지율</div>
+    <div class="badge" id="bg2">0~7일 대비 약 4배</div>
+    <div class="base"></div><div class="avg" id="avg2"><span>전체 11.47%</span></div>
+    <div class="cols" id="cols2"></div><div class="cats" id="cats2"></div>
+   </div>
+   <div class="pn cmp" id="cmpA" style="left:0;top:585px;width:880px;height:155px">
+    <div class="pt"><i style="background:var(--orange)"></i>경쟁사 멤버십 보유 여부</div>
+    <div class="crow" style="top:60px"><span class="n">보유 고객</span><span class="tr"><i id="ca1" style="background:linear-gradient(90deg,#ff8a1f,#ff2f57)"></i></span><span class="v" id="cav1">0%</span><span class="x" id="cax">1.8배</span></div>
+    <div class="crow" style="top:104px"><span class="n">미보유 고객</span><span class="tr"><i id="ca2" style="background:#2aa9ff"></i></span><span class="v" id="cav2">0%</span><span class="x"></span></div>
+   </div>
+   <div class="pn cmp" id="cmpB" style="left:920px;top:585px;width:880px;height:155px">
+    <div class="pt"><i style="background:var(--green)"></i>쿠팡이츠·쿠팡플레이 이용</div>
+    <div class="crow" style="top:60px"><span class="n">둘 다 미이용</span><span class="tr"><i id="cb1" style="background:linear-gradient(90deg,#ff8a1f,#ff2f57)"></i></span><span class="v" id="cbv1">0%</span><span class="x"></span></div>
+    <div class="crow" style="top:104px"><span class="n">둘 다 이용</span><span class="tr"><i id="cb2" style="background:#43d98a"></i></span><span class="v" id="cbv2">0%</span><span class="x"></span></div>
+   </div>
+  </section>
+
+  <!-- SCENE 3 -->
+  <section class="scene" id="s2">
+   <div class="pn" style="left:0;top:0;width:940px;height:740px">
+    <div class="pt"><i></i>AI 해지 예측 모델 (XGBoost)</div>
+    <canvas id="net" width="1880" height="1480" style="position:absolute;left:0;top:0;width:940px;height:740px"></canvas>
+   </div>
+   <div class="pn" style="left:970px;top:0;width:830px;height:740px">
+    <div class="pt"><i style="background:var(--red)"></i>테스트 세트 1,600명 · 실제 해지율</div>
+    <div class="hb" style="top:92px"><span class="n">테스트 평균</span><span class="tr"><i id="hb1" style="background:linear-gradient(90deg,#2aa9ff,#5fc4ff)"></i></span><span class="v" id="hv1">0%</span></div>
+    <div class="hb" style="top:162px"><span class="n">예측 상위 10%<br><small style="font-size:20px;color:var(--mu)">160명</small></span><span class="tr"><i id="hb2" style="background:linear-gradient(90deg,#ff8a1f,#ff2f57)"></i></span><span class="v" id="hv2" style="color:var(--red)">0%</span></div>
+    <div style="position:absolute;left:34px;top:272px;display:flex;align-items:baseline;gap:20px">
+     <div class="big" id="lift" style="font-size:150px;line-height:1;color:var(--gold)">0.00×</div>
+     <div><div class="lab" style="font-size:30px;color:#fff">Lift</div><div class="lab">평균 대비 실제 해지율</div></div>
+    </div>
+    <div style="position:absolute;left:34px;top:438px;font-size:28px;font-weight:800">테스트 해지자의 <span class="big" id="cap3" style="color:var(--green);font-size:44px">0.00%</span> 포착</div>
+    <div class="mchips">
+     <div class="mc" id="mc1"><small>PR-AUC</small><b>0.2908</b><span>무작위 기준 0.1144</span></div>
+     <div class="mc" id="mc2"><small>ROC-AUC</small><b>0.7235</b><span>순위 구분 능력</span></div>
+     <div class="mc" id="mc3"><small>F1</small><b>0.3240</b><span>임계값 0.1661</span></div>
+    </div>
+    <div class="caut" id="caut">예측력은 중간 수준 · 완벽한 예측이 아님</div>
+   </div>
+  </section>
+
+  <!-- SCENE 4 -->
+  <section class="scene" id="s3">
+   <div id="cards"></div>
+   <div class="flow">
+    <div class="nd" id="nd1" style="left:0;width:520px"><b>일괄 쿠폰 지급</b><span>비용 부담이 크고 원인 해결이 어려움</span><div class="strike" id="strike"></div></div>
+    <div class="ar" id="ar1" style="left:530px">→</div>
+    <div class="nd" id="nd2" style="left:640px;width:620px;border-color:var(--gold)"><b>저비용 맞춤형 관리 + 배송 품질 개선</b><span>위험 요인에 맞춘 우선 대응</span></div>
+    <div class="ar" id="ar2" style="left:1270px">→</div>
+    <div class="nd" id="nd3" style="left:1380px;width:420px;border-color:var(--green)"><b>A/B 테스트로 검증</b><span>실제 효과와 경제성 확인</span></div>
+    <div class="fnote" id="fnote">고위험 상위 10% 개입은 가정한 9개 시나리오 모두 3개월 회비 기준 적자 → 저비용 자동화·정교한 타겟팅 필요</div>
+   </div>
+  </section>
+ </div>
+
+ <div id="cap"><div id="done">재생 완료</div><div id="capTag"></div><div id="capTxt"></div></div>
+ <div id="pline"><div id="pfill"></div></div>
+ <div id="foot"><span>※ 교육용 가상 데이터(8,000명) 기반 분석 · 실제 쿠팡 내부 자료가 아님 · 관측된 연관성이며 인과효과가 아님</span><span>출처: P5 쿠팡 와우 멤버십 해지 예측 분석보고서 (한림대 데이터사이언스학부)</span></div>
+
+ <div id="ov"><h1>쿠팡 와우 멤버십 해지 예측 및 고객 유지 전략</h1>
+  <p>30초 Motion Effect · 장면별 자막 설명<br>Chrome 또는 Edge 권장</p>
+  <button id="ovb">▶ 시작</button></div>
+</div></div></div>
+
+<div id="bar">
+ <div class="row">
+  <button class="b pri" id="bStart">▶ 시작</button>
+  <button class="b" id="bPause" disabled>⏸ 일시정지</button>
+  <button class="b" id="bRe">↻ 다시 재생</button>
+  <button class="b" id="bStop">■ 종료</button>
+  <span class="sep"></span>
+  <button class="b" data-sc="0">장면1 현황</button>
+  <button class="b" data-sc="1">장면2 요인</button>
+  <button class="b" data-sc="2">장면3 예측</button>
+  <button class="b" data-sc="3">장면4 전략</button>
+  <span class="sep"></span>
+  <div id="tm"><span id="tmN">0.0</span> / 30.0초 · <span id="tmP">0%</span></div>
+ </div>
+ <div id="pg"><div id="pgf"></div><i style="left:23.33%"></i><i style="left:50%"></i><i style="left:76.67%"></i></div>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>1-Math.pow(1-x,3);
+const pr=(t,a,b)=>clamp((t-a)/(b-a));
+const E=(t,a,b)=>ease(pr(t,a,b));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const SC=[[0,7],[7,15],[15,23],[23,30]], TOTAL=30;
+const NAMES=['현황','요인','예측','전략'];
+const SCAP=[
+ '교육용 가상 회원 8,000명 중 향후 3개월 내 해지 회원은 918명입니다. 해지 위험을 미리 파악할 필요가 있습니다.',
+ '배송 지연 경험이 많거나 마지막 주문 후 시간이 길수록 해지율이 높게 나타났습니다. 이는 관측된 연관성입니다.',
+ '검증 PR-AUC 기준으로 선정한 XGBoost는 고위험 상위 10%에서 평균 대비 3.06배의 실제 해지율을 확인했습니다.',
+ '일괄 쿠폰보다 저비용 맞춤형 관리와 배송 품질 개선을 우선하고, 실제 효과는 A/B 테스트로 검증해야 합니다.'];
+const sceneAt=t=>t<7?0:t<15?1:t<23?2:3;
+
+/* ---------- build static parts ---------- */
+$('chips').innerHTML=NAMES.map((n,i)=>`<div class="chip"><em>0${i+1}</em>${n}</div>`).join('');
+const CH=[...document.querySelectorAll('.chip')];
+const SCN=[0,1,2,3].map(i=>$('s'+i));
+const colr=(v,a=1)=>{const k=clamp(v/34);return k<.5?`hsla(${205-k*2*160},90%,58%,${a})`:`hsla(${45-(k-.5)*2*45},95%,57%,${a})`;};
+function mkChart(colsId,catsId,data){
+ const cols=$(colsId),cats=$(catsId);
+ cols.innerHTML=data.map(d=>`<div class="col"><div class="val" style="opacity:0">0%</div><div class="bar" style="background:linear-gradient(180deg,${colr(d[1])},${colr(d[1],.45)})"></div></div>`).join('');
+ cats.innerHTML=data.map(d=>`<div>${d[0]}</div>`).join('');
+ return [...cols.children].map((c,i)=>({v:data[i][1],val:c.children[0],bar:c.children[1]}));
+}
+const CH1=mkChart('cols1','cats1',[['0회',8.18],['1회',11.82],['2회',16.40],['3회 이상',26.74]]);
+const CH2=mkChart('cols2','cats2',[['0~7일',8.49],['8~14일',13.07],['15~30일',17.99],['31일 이상',33.89]]);
+const CMAX=40,CHH=380;
+$('avg1').style.bottom=(560-112-CHH+CHH*11.47/CMAX)+'px';
+$('avg2').style.bottom=(560-112-CHH+CHH*11.47/CMAX)+'px';
+
+const svg=(p,c)=>`<svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICON=[
+ svg('<path d="M4 12h24v20H4zM28 20h10l6 8v4H28z"/><circle cx="14" cy="35" r="4"/><circle cx="36" cy="35" r="4"/>','#ff2f57'),
+ svg('<circle cx="24" cy="24" r="18"/><path d="M20 16l12 8-12 8z"/>','#ff8a1f'),
+ svg('<path d="M14 34V22a10 10 0 0120 0v12l4 4H10z"/><path d="M20 42h8"/>','#ffc83d'),
+ svg('<path d="M24 5l5.6 11.4 12.4 1.8-9 8.7 2.1 12.3L24 33.4 12.9 39.2 15 26.9l-9-8.7 12.4-1.8z"/>','#2aa9ff')];
+const CARDS=[
+ {t:'배송 케어',c:'#ff2f57',st:'배송 지연 3회 이상 해지율',n:26.74,d:'지연 0회 8.18%',a:'배송 지연 고객 선제 케어'},
+ {t:'이츠·플레이 온보딩',c:'#ff8a1f',st:'둘 다 미이용 해지율',n:15.98,d:'둘 다 이용 6.84%',a:'첫 이용 온보딩으로 부가서비스 연결'},
+ {t:'휴면 복귀',c:'#ffc83d',st:'31일 이상 미구매 해지율',n:33.89,d:'0~7일 8.49%',a:'휴면 위험 고객 재방문 알림'},
+ {t:'총혜택 안내',c:'#2aa9ff',st:'경쟁사 병행 고객 해지율',n:16.37,d:'미보유 8.89%',a:'경쟁사 병행 고객에 총혜택 안내'}];
+$('cards').innerHTML=CARDS.map((c,i)=>`<div class="card" style="left:${i*460}px;border-color:${c.c}66"><div class="no" style="color:${c.c}">0${i+1}</div><div class="ic" style="background:${c.c}22;border:2px solid ${c.c}88">${ICON[i]}</div><h4>${c.t}</h4><div class="st">${c.st}</div><div class="sn" style="color:${c.c}"><span>0.00</span>%</div><div class="sd">${c.d}</div><div class="ac">${c.a}</div></div>`).join('');
+const CARDE=[...document.querySelectorAll('.card')];
+
+/* ---------- scene 1 : dots ---------- */
+const N=8000,COLS=100,SP=7.2,R=2.35;
+const dc=$('dots'),dx=dc.getContext('2d');dx.scale(2,2);
+const cr=new Int16Array(N).fill(-1);
+{let seed=20253207;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ const idx=Array.from({length:N},(_,i)=>i);
+ for(let i=N-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+ for(let r=0;r<918;r++)cr[idx[r]]=r;}
+function drawDots(t){
+ dx.clearRect(0,0,720,576);
+ const nC=Math.round(918*E(t,2.4,5.2));
+ const red=[];
+ dx.fillStyle='rgba(122,168,255,.62)';dx.beginPath();
+ for(let i=0;i<N;i++){
+  const k=clamp((t-(.2+(i/N)*1.6))/.35);if(k<=0)continue;
+  const x=(i%COLS)*SP+SP/2,y=((i/COLS)|0)*SP+SP/2;
+  if(cr[i]>=0&&cr[i]<nC){red.push(x,y,nC-cr[i]);}
+  else{dx.moveTo(x+R*k,y);dx.arc(x,y,R*k,0,6.2832);}
+ }
+ dx.fill();
+ dx.fillStyle='#ff2f57';dx.beginPath();
+ for(let q=0;q<red.length;q+=3){const a=red[q+2],pop=a<36?1+.9*(1-a/36):1,r=R*1.25*pop;dx.moveTo(red[q]+r,red[q+1]);dx.arc(red[q],red[q+1],r,0,6.2832);}
+ dx.fill();
+ const sc=pr(t,.2,1.9);
+ if(sc>0&&sc<1){const y=sc*576,g=dx.createLinearGradient(0,y-40,0,y+4);g.addColorStop(0,'rgba(42,169,255,0)');g.addColorStop(1,'rgba(120,200,255,.55)');dx.fillStyle=g;dx.fillRect(0,y-40,720,44);}
+}
+function s1(t){
+ const a=E(t,.05,.8);$('phone').style.transform=`translateY(${(1-a)*50}px)`;
+ $('shine').style.left=(-120+(((t*0.35)%1))*620)+'px';
+ const k=E(t,3.1,3.6);$('knob').style.left=(41-36*k)+'px';$('togoff').style.opacity=k;
+ const rc=E(t,3.3,3.8);$('rowCancel').style.borderColor=`rgba(255,47,87,${rc})`;$('rowCancel').style.background=`rgba(255,47,87,${.07+.18*rc})`;
+ const ty=-110+130*E(t,3.6,4.2);const to=E(t,3.6,4.0);
+ const nC=Math.round(918*E(t,2.4,5.2));
+ $('toast').style.transform=`translateY(${ty}px)`;$('toast').style.opacity=to;$('toastN').textContent='누적 '+fmt(nC)+'명';
+ $('cMem').textContent=fmt(8000*E(t,.3,2.2));
+ $('cChu').textContent=fmt(nC);
+ const p=11.47*E(t,3.0,6.0);
+ $('ring').setAttribute('stroke-dasharray',`${817*p/100} 817`);
+ $('ringT').textContent=p.toFixed(2)+'%';
+ drawDots(t);
+}
+/* ---------- scene 2 ---------- */
+function bars(arr,t0){
+ arr.forEach((b,i)=>{
+  const k=E(t,t0+i*.6,t0+i*.6+1.0);
+  b.bar.style.height=(CHH*b.v/CMAX*k)+'px';
+  b.val.textContent=(b.v*k).toFixed(2)+'%';
+  b.val.style.opacity=k>.02?1:0;b.val.style.color=colr(b.v);
+ });
+}
+let t=0;
+function s2(){
+ bars(CH1,7.4);bars(CH2,9.6);
+ $('bg1').style.opacity=E(t,10.2,10.8);$('bg1').style.transform=`scale(${.8+.2*E(t,10.2,10.8)})`;
+ $('bg2').style.opacity=E(t,12.4,13.0);$('bg2').style.transform=`scale(${.8+.2*E(t,12.4,13.0)})`;
+ const ka=E(t,12.6,13.3),kb=E(t,13.0,13.7);
+ $('cmpA').style.opacity=ka;$('cmpA').style.transform=`translateY(${(1-ka)*40}px)`;
+ $('cmpB').style.opacity=kb;$('cmpB').style.transform=`translateY(${(1-kb)*40}px)`;
+ const fa=E(t,12.9,14.0),fb=E(t,13.3,14.4);
+ $('ca1').style.width=(16.37/20*100*fa)+'%';$('cav1').textContent=(16.37*fa).toFixed(2)+'%';
+ $('ca2').style.width=(8.89/20*100*fa)+'%';$('cav2').textContent=(8.89*fa).toFixed(2)+'%';
+ $('cb1').style.width=(15.98/20*100*fb)+'%';$('cbv1').textContent=(15.98*fb).toFixed(2)+'%';
+ $('cb2').style.width=(6.84/20*100*fb)+'%';$('cbv2').textContent=(6.84*fb).toFixed(2)+'%';
+ $('cax').style.opacity=E(t,13.8,14.3);
+}
+/* ---------- scene 3 : network canvas ---------- */
+const nc=$('net'),nx=nc.getContext('2d');nx.scale(2,2);
+const FONT='"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+const INP=[['이용 행태','주문·최근성','#2aa9ff'],['서비스 경험','배송 지연·CS','#ff2f57'],['혜택·경쟁','이츠·플레이·경쟁사','#ff8a1f'],['인구통계','연령·지역','#43d98a']];
+const IY=[150,290,430,570],CX=560,CY=360;
+function drawNet(){
+ nx.clearRect(0,0,940,740);
+ // input nodes
+ INP.forEach((n,i)=>{
+  const k=E(t,15.3+i*.2,15.9+i*.2);if(k<=0)return;
+  nx.save();nx.globalAlpha=k;nx.translate((1-k)*-40,0);
+  rr(nx,40,IY[i]-40,270,80,18);nx.fillStyle='rgba(255,255,255,.08)';nx.fill();nx.lineWidth=2;nx.strokeStyle=n[2];nx.stroke();
+  nx.fillStyle='#fff';nx.font='800 27px '+FONT;nx.fillText(n[0],62,IY[i]-6);
+  nx.fillStyle='#93a4cf';nx.font='600 20px '+FONT;nx.fillText(n[1],62,IY[i]+24);
+  nx.restore();
+ });
+ // links + particles
+ const run=pr(t,15.6,23);
+ INP.forEach((n,i)=>{
+  const k=E(t,15.6+i*.15,16.4+i*.15);if(k<=0)return;
+  nx.strokeStyle='rgba(120,160,255,.25)';nx.lineWidth=2;nx.beginPath();nx.moveTo(310,IY[i]);nx.bezierCurveTo(400,IY[i],400,CY,CX-110,CY);nx.stroke();
+  for(let p=0;p<9;p++){
+   const u=((t*.6+p/9+i*.11)%1),x0=310,y0=IY[i],x1=400,y1=IY[i],x2=400,y2=CY,x3=CX-110,y3=CY,m=1-u;
+   const x=m*m*m*x0+3*m*m*u*x1+3*m*u*u*x2+u*u*u*x3,y=m*m*m*y0+3*m*m*u*y1+3*m*u*u*y2+u*u*u*y3;
+   nx.globalAlpha=Math.sin(Math.PI*u)*k;nx.fillStyle=n[2];nx.beginPath();nx.arc(x,y,4.5,0,6.2832);nx.fill();
+  }
+  nx.globalAlpha=1;
+ });
+ // core
+ const ck=E(t,16.0,16.9);
+ if(ck>0){
+  for(let q=0;q<3;q++){const u=((t*.5+q/3)%1);nx.strokeStyle=`rgba(255,200,61,${(1-u)*.5*ck})`;nx.lineWidth=3;nx.beginPath();nx.arc(CX,CY,100*ck+u*70,0,6.2832);nx.stroke();}
+  nx.save();nx.translate(CX,CY);nx.scale(.6+.4*ck,.6+.4*ck);nx.globalAlpha=ck;
+  nx.beginPath();for(let a=0;a<6;a++){const ang=Math.PI/3*a+Math.PI/6;nx.lineTo(Math.cos(ang)*105,Math.sin(ang)*105);}nx.closePath();
+  const g=nx.createRadialGradient(0,0,10,0,0,110);g.addColorStop(0,'#ff8a1f');g.addColorStop(1,'#a8123b');nx.fillStyle=g;nx.shadowColor='#ff8a1f';nx.shadowBlur=40;nx.fill();nx.shadowBlur=0;
+  nx.lineWidth=3;nx.strokeStyle='#ffc83d';nx.stroke();
+  nx.fillStyle='#fff';nx.textAlign='center';nx.font='900 34px '+FONT;nx.fillText('XGBoost',0,4);
+  nx.font='700 18px '+FONT;nx.fillText('검증 PR-AUC 기준 선정',0,34);
+  nx.restore();nx.textAlign='left';
+ }
+ // output strip
+ const ok=E(t,16.8,17.4);
+ if(ok>0){
+  nx.globalAlpha=ok;nx.strokeStyle='rgba(120,160,255,.3)';nx.lineWidth=2;nx.beginPath();nx.moveTo(CX+110,CY);nx.lineTo(780,CY);nx.stroke();
+  for(let p=0;p<5;p++){const u=((t*.7+p/5)%1);nx.globalAlpha=Math.sin(Math.PI*u)*ok;nx.fillStyle='#ffc83d';nx.beginPath();nx.arc(CX+110+u*(780-CX-110),CY,4.5,0,6.2832);nx.fill();}
+  nx.globalAlpha=ok;nx.fillStyle='#93a4cf';nx.font='700 20px '+FONT;nx.textAlign='center';nx.fillText('위험도 순위',850,98);nx.textAlign='left';
+  const hl=E(t,17.6,18.2),pulse=.6+.4*Math.sin(t*7);
+  for(let j=0;j<20;j++){
+   const kk=E(t,16.9+j*.03,17.4+j*.03);if(kk<=0)continue;
+   const y=112+j*27,top=j<2;
+   nx.globalAlpha=kk;nx.fillStyle=`hsl(${140*j/19},85%,${top?58:46}%)`;
+   if(top&&hl>0){nx.shadowColor='#ff2f57';nx.shadowBlur=22*hl*pulse;}
+   rr(nx,790,y,120,21,7);nx.fill();nx.shadowBlur=0;
+  }
+  if(hl>0){
+   nx.globalAlpha=hl;nx.strokeStyle='#ffc83d';nx.lineWidth=3;rr(nx,782,106,136,62,12);nx.stroke();
+   nx.fillStyle='#ffc83d';nx.font='900 26px '+FONT;nx.textAlign='right';nx.fillText('상위 10%',768,134);
+   nx.fillStyle='#fff';nx.font='700 21px '+FONT;nx.fillText('160명',768,162);nx.textAlign='left';
+  }
+  nx.globalAlpha=1;
+ }
+ // split chips
+ const sk=E(t,15.9,16.6);
+ if(sk>0){nx.globalAlpha=sk;
+  [['학습 4,800','#2aa9ff'],['검증 1,600','#ffc83d'],['테스트 1,600','#43d98a']].forEach((s,i)=>{
+   rr(nx,40+i*205,660,195,46,23);nx.fillStyle=s[1]+'26';nx.fill();nx.strokeStyle=s[1];nx.lineWidth=2;nx.stroke();
+   nx.fillStyle='#fff';nx.font='800 22px '+FONT;nx.textAlign='center';nx.fillText(s[0],40+i*205+97,690);nx.textAlign='left';});
+  nx.globalAlpha=1;}
+}
+function s3(){
+ drawNet();
+ const a=E(t,17.8,18.6),b=E(t,18.3,19.5);
+ $('hb1').style.width=(11.44/40*100*a)+'%';$('hv1').textContent=(11.44*a).toFixed(2)+'%';
+ $('hb2').style.width=(35/40*100*b)+'%';$('hv2').textContent=(35*b).toFixed(2)+'%';
+ const l=E(t,19.3,20.6);$('lift').textContent=(3.06*l).toFixed(2)+'×';
+ $('cap3').textContent=(30.60*E(t,19.6,20.8)).toFixed(2)+'%';
+ [1,2,3].forEach(i=>{const k=E(t,21.0+(i-1)*.25,21.7+(i-1)*.25);$('mc'+i).style.opacity=k;$('mc'+i).style.transform=`translateY(${(1-k)*24}px)`;});
+ $('caut').style.opacity=E(t,22.0,22.5);
+}
+/* ---------- scene 4 ---------- */
+function s4(){
+ CARDS.forEach((c,i)=>{
+  const k=E(t,24.0+i*.9,24.9+i*.9),el=CARDE[i];
+  el.style.opacity=k;el.style.transform=`translateY(${(1-k)*70}px) scale(${.94+.06*k})`;
+  el.querySelector('.sn span').textContent=(c.n*E(t,24.3+i*.9,25.4+i*.9)).toFixed(2);
+  el.style.boxShadow=k>.99?`0 0 ${20+10*Math.sin(t*3+i)}px ${c.c}44`:'none';
+ });
+ const f=(id,a,b,dy=0)=>{const k=E(t,a,b);const e=$(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*(dy||24)}px)`;};
+ f('nd1',23.3,23.9);f('ar1',26.0,26.5);f('nd2',26.2,26.9);f('ar2',27.4,27.9);f('nd3',27.6,28.3);f('fnote',28.4,29.0);
+ $('strike').style.width=(470*E(t,24.3,24.9))+'px';
+ $('nd1').style.opacity=E(t,23.3,23.9)*(1-.45*E(t,24.3,24.9));
+}
+/* ---------- render ---------- */
+let lastCap=-1;
+function render(){
+ for(let i=0;i<4;i++){
+  const [s,e]=SC[i];let o=1,x=0,b=0;
+  if(i>0){const k=ease(pr(t,s-.4,s+.3));o*=k;x+=(1-k)*70;b+=(1-k)*10;}
+  if(i<3){const k=ease(pr(t,e-.4,e+.3));o*=1-k;x-=k*70;b+=k*10;}
+  const el=SCN[i];el.style.opacity=o;el.style.display=o<.005?'none':'block';
+  el.style.transform=`translateX(${x}px)`;el.style.filter=b>.3?`blur(${b}px)`:'none';
+ }
+ if(t<7.6)s1(t);
+ if(t>=6.6&&t<15.6)s2();
+ if(t>=14.6&&t<23.6)s3();
+ if(t>=22.6)s4();
+ const idx=sceneAt(t);
+ CH.forEach((c,i)=>c.classList.toggle('on',i===idx));
+ if(idx!==lastCap){lastCap=idx;$('capTag').innerHTML=`SCENE 0${idx+1} · ${NAMES[idx]}<small>${SC[idx][0]}–${SC[idx][1]}초</small>`;$('capTxt').textContent=SCAP[idx];}
+ $('capTxt').style.opacity=.25+.75*E(t,SC[idx][0]-.1,SC[idx][0]+.5);
+ $('scan').style.left=((t/TOTAL)*2300-300)+'px';
+ $('grid').style.backgroundPosition=`${-t*8}px ${t*5}px`;
+ const pct=t/TOTAL*100;
+ $('pfill').style.width=pct+'%';$('pgf').style.width=pct+'%';
+ $('tmN').textContent=t.toFixed(1);$('tmP').textContent=Math.round(pct)+'%';
+ SCbtns.forEach((b,i)=>b.classList.toggle('on',i===idx&&(t>0||playing)));
+}
+/* ---------- player ---------- */
+let playing=false,ended=false,last=0;
+const SCbtns=[...document.querySelectorAll('[data-sc]')];
+function ui(){
+ $('bStart').textContent=playing?'▶ 재생 중':ended?'▶ 다시 시작':t>0?'▶ 이어서 재생':'▶ 시작';
+ $('bStart').disabled=playing;$('bPause').disabled=!playing;
+ $('ov').style.display=(!playing&&t===0&&!ended)?'flex':'none';
+ $('done').style.display=ended?'block':'none';
+}
+function start(){
+ if(playing)return;
+ if(ended||t>=TOTAL){restart();return;}
+ playing=true;last=performance.now();
+ ui();
+}
+function pause(){if(!playing)return;playing=false;ui();}
+function restart(){t=0;ended=false;playing=true;last=performance.now();render();ui();}
+function stop(){playing=false;ended=false;t=0;render();ui();}
+function seekScene(i){
+ t=SC[i][0];ended=false;
+ if(playing)last=performance.now();
+ render();ui();
+}
+function onEnd(){playing=false;ended=true;t=TOTAL;render();ui();}
+function loop(now){
+ if(playing){
+  const dt=Math.min(.1,(now-last)/1000);last=now;t+=dt;
+  if(t>=TOTAL){onEnd();}
+  else render();
+ }
+ requestAnimationFrame(loop);
+}
+$('bStart').onclick=start;$('ovb').onclick=start;$('bPause').onclick=pause;
+$('bRe').onclick=restart;$('bStop').onclick=stop;
+SCbtns.forEach(b=>b.onclick=()=>seekScene(+b.dataset.sc));
+document.addEventListener('keydown',e=>{
+ if(e.code==='Space'){e.preventDefault();playing?pause():start();}
+ else if(/^[1-4]$/.test(e.key))seekScene(+e.key-1);
+
+ else if(e.key==='r'||e.key==='R')restart();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+function fit(){
+ const fr=$('frame'),s=Math.min(fr.clientWidth/1920,fr.clientHeight/1080);
+ $('sw').style.width=1920*s+'px';$('sw').style.height=1080*s+'px';$('stage').style.transform=`scale(${s})`;
+}
+window.addEventListener('resize',fit);
+fit();
+const q=new URLSearchParams(location.search).get('t');
+if(q!==null){t=clamp(parseFloat(q)||0,0,TOTAL);}
+render();ui();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
